@@ -1,0 +1,26 @@
+name: Báo lỗi
+description: Gửi tình huống có thể tái hiện bằng dữ liệu đã ẩn thông tin cá nhân.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Với vấn đề bảo mật, hãy [báo riêng](https://github.com/k4z3x0r/VMware-Workstation-Pro-For-broadcom/security/advisories/new). Không đính kèm nhật ký thô, khóa hoặc thông tin tài khoản.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Môi trường và phiên bản
+      description: Phiên bản, hệ điều hành, tên tệp, SHA-256 mong đợi và giá trị đo được.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Các bước tái hiện với dữ liệu giả
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Kết quả mong đợi và kết quả thực tế
+    validations:
+      required: true
