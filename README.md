@@ -26,7 +26,7 @@
 > **Vì sao sử dụng Mirror Archive.org vĩnh viễn?**
 > * **Không bao giờ hết hạn:** Link tải trực tiếp từ máy chủ Broadcom sử dụng token bảo mật tạm thời `verify=...` chỉ có hiệu lực vài ngày rồi trả về mã lỗi HTTP 403 Forbidden.
 > * **Không bị khóa (No False-Positive Blocks):** Các dịch vụ lưu trữ đám mây như Google Drive thường xuyên quét tự động và gắn cờ nhầm các bộ cài đặt `.exe` / `.bundle` thương mại, dẫn đến lỗi khóa truy cập vi phạm Điều khoản dịch vụ (ToS).
-> * **Toàn vẹn và an toàn:** Toàn bộ file lưu trữ trên mirror Archive.org đã được đối chiếu MD5 và SHA-256 trùng khớp 100% với bản phát hành gốc từ Broadcom. Tải trực tiếp, hỗ trợ tiếp tục tải khi đứt mạng (resume download), không yêu cầu tài khoản hay đăng nhập.
+> Các mã SHA-256 có trong bảng được lưu tại [SHA256SUMS](scripts/SHA256SUMS). MD5 từ máy chủ chỉ giúp đối chiếu tệp tải xuống. Khi thiếu mã SHA-256, hãy đối chiếu với nguồn phát hành trước khi cài đặt.
 
 ---
 
@@ -1124,7 +1124,7 @@ md5 ./VMware-Fusion-26H1u1-25689522_universal.dmg
 # 📝 Ghi chú sử dụng (Usage Notes)
 
 > [!WARNING]
-> * **Tính chính chủ:** Toàn bộ file trên mirror Archive.org đều đã được đối chiếu MD5 và SHA-256 trùng khớp 100% với bản phát hành gốc của Broadcom.
+> Các mã SHA-256 có trong bảng được lưu tại [SHA256SUMS](scripts/SHA256SUMS). MD5 từ máy chủ chỉ giúp đối chiếu tệp tải xuống. Khi thiếu mã SHA-256, hãy đối chiếu với nguồn phát hành trước khi cài đặt.
 > * **Không crack / keygen:** Repository **TUYỆT ĐỐI KHÔNG** chứa phần mềm bẻ khóa, patch, crack hay keygen. VMware Workstation Pro và Fusion Pro đã được Broadcom cung cấp miễn phí hoàn toàn.
 > * **Loại bỏ Google Drive & Direct Token:** Các liên kết Google Drive đã bị loại bỏ hoàn toàn do các hạn chế vi phạm chính sách tự động từ Google. Toàn bộ tài nguyên được chuyển hóa sang mirror vĩnh viễn [Archive.org](https://archive.org/details/vmwareworkstationarchive).
 > * **Tính toàn vẹn:** Luôn so sánh chuỗi hash sau khi tải với thông tin tại các bảng tra cứu bên trên để an tâm cài đặt.
@@ -1169,3 +1169,9 @@ md5 ./VMware-Fusion-26H1u1-25689522_universal.dmg
   <i>Clean • Organized • Verified • 100% Direct Archive.org Mirror</i><br>
   <sub>Checksum đối chiếu khớp 100% với bản gốc Broadcom · Hỗ trợ Windows, Linux & macOS.</sub>
 </div>
+
+## Đối chiếu SHA-256 khi tải
+
+Giữ `scripts/SHA256SUMS` cạnh hai công cụ tải xuống. Nếu tên tệp có trong danh sách, công cụ dừng với mã lỗi khi SHA-256 không khớp. Với bản chưa có mã băm, công cụ cảnh báo và chỉ kiểm tra MD5 từ Archive.org. Có thể cung cấp SHA-256 từ nguồn tin cậy bằng `-Sha256` hoặc `--sha256`. Mã nhập tay phải khớp với danh sách nếu tệp đã có trong đó.
+
+Để kiểm tra một tệp có sẵn mà không tải lại, chạy `./scripts/Get-VMwareWorkstation.ps1 -VerifyOnly ./ten-tep.exe` hoặc `bash scripts/get-vmware-workstation.sh --verify-only ./ten-tep.bundle`. Chế độ này yêu cầu mã SHA-256.

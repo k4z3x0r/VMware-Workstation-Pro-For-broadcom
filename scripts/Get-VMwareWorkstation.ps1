@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
     Tải VMware Workstation Pro / VMware Fusion từ mirror Archive.org (vĩnh viễn, không cần tài khoản)
-    và tự động kiểm tra MD5 checksum.
+    và kiểm tra SHA-256 khi có mã tham chiếu và kiểm tra MD5.
 
 .DESCRIPTION
     Script truy vấn metadata công khai của bộ sưu tập VMware trên
@@ -43,13 +43,44 @@ param(
     [ValidateSet('Windows', 'Linux', 'macOS', 'Fusion')]
     [string]$Platform = 'Windows',
     [string]$OutDir = (Join-Path $env:USERPROFILE 'Downloads'),
-    [switch]$List
+    [switch]$List,
+    [string]$VerifyOnly,
+    [ValidatePattern('^[0-9a-fA-F]{64}$')] [string]$Sha256
 )
 
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Items = @('vmwareworkstationarchive', 'vmware-workstation-pro_26h1')
+
+function Test-InstallerSha256 {
+    param([string]$File, [switch]$Required)
+    $manifest = Join-Path $PSScriptRoot 'SHA256SUMS'
+    $leaf = [IO.Path]::GetFileName($File)
+    $expected = $Sha256
+    if (Test-Path -LiteralPath $manifest) {
+        foreach ($line in Get-Content -LiteralPath $manifest) {
+            if ($line -notmatch '^([a-f0-9]{64})  (.+)$') { throw 'SHA256SUMS sai định dạng' }
+            if ($Matches[2] -eq $leaf) {
+                if ($expected -and $expected -ne $Matches[1]) { throw 'Hai mã SHA-256 không khớp' }
+                $expected = $Matches[1]
+            }
+        }
+    }
+    if (-not $expected) {
+        if ($Required) { throw 'Thiếu mã SHA-256 tham chiếu' }
+        Write-Warning 'Thiếu mã SHA-256 tham chiếu. Chỉ kiểm tra MD5.'
+        return
+    }
+    $actual = (Get-FileHash -LiteralPath $File -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($actual -ne $expected) { throw "SHA-256 không khớp cho $leaf" }
+    Write-Host "SHA-256 OK: $actual"
+}
+
+if ($VerifyOnly) {
+    Test-InstallerSha256 -File $VerifyOnly -Required
+    return
+}
 
 function Get-WorkstationCatalog {
     Write-Host 'Đang lấy danh sách từ Archive.org...' -ForegroundColor DarkGray
@@ -137,7 +168,8 @@ function Invoke-Download {
     }
 
     Write-Host "`nĐang kiểm tra MD5..." -ForegroundColor DarkGray
-    $actual = (Get-FileHash -Path $outPath -Algorithm MD5).Hash.ToLower()
+    Test-InstallerSha256 -File $outPath
+    $actual = (Get-FileHash -LiteralPath $outPath -Algorithm MD5).Hash.ToLower()
     $expect = $Entry.Md5.ToLower()
     if ($actual -eq $expect) {
         Write-Host "✅ MD5 OK: $actual" -ForegroundColor Green

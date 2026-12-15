@@ -32,3 +32,5 @@ jobs:
           Write-Host "PowerShell AST syntax valid (0 errors)"
       - name: Verify README integrity
         run: test -s README.md && grep -q "SHA-256" README.md
+      - name: Kiểm tra tệp đúng và tệp hỏng trên cả hai công cụ
+        run: python3 tests/check_downloads.py

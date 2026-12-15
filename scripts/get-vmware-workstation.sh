@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Tải VMware Workstation Pro / VMware Fusion từ mirror Archive.org
-# (vĩnh viễn, không cần tài khoản) và tự động kiểm tra MD5.
+# (vĩnh viễn, không cần tài khoản) và kiểm tra MD5 cùng SHA-256 khi có mã tham chiếu.
 #
 # Cách dùng:
 #   ./get-vmware-workstation.sh                           # menu tương tác (Linux)
@@ -18,6 +18,8 @@ ITEMS=("vmwareworkstationarchive" "vmware-workstation-pro_26h1")
 VERSION=""
 OUTDIR="${PWD}"
 LIST_ONLY=0
+SHA256=""
+VERIFY_ONLY=""
 
 # Tự động nhận diện hệ điều hành mặc định (macOS -> macos, Linux -> linux)
 if [[ "$(uname -s)" == "Darwin" ]]; then
@@ -36,11 +38,51 @@ while [[ $# -gt 0 ]]; do
         --platform|-p) PLATFORM="${2:-}"; shift 2 ;;
         --version|-v)  VERSION="${2:-}"; shift 2 ;;
         --out|-o)      OUTDIR="${2:-}"; shift 2 ;;
+        --sha256) SHA256="${2:?Thiếu mã SHA-256}"; shift 2 ;;
+        --verify-only) VERIFY_ONLY="${2:?Thiếu đường dẫn}"; shift 2 ;;
         --list|-l)     LIST_ONLY=1; shift ;;
         --help|-h)     usage ;;
         *) echo "Tham số không hợp lệ: $1" >&2; exit 1 ;;
     esac
 done
+
+verify_sha256() {
+    local file="$1" required="$2" leaf="${1##*/}" expected="$SHA256" actual line key name
+    local manifest
+    manifest="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/SHA256SUMS"
+    expected="$(printf '%s' "$expected" | tr 'A-F' 'a-f')"
+    if [[ -f "$manifest" ]]; then
+        while IFS= read -r line || [[ -n "$line" ]]; do
+            line="${line%$'\r'}"
+            [[ "$line" =~ ^([0-9a-fA-F]{64})[[:space:]][[:space:]](.+)$ ]] || { echo "SHA256SUMS sai định dạng" >&2; return 1; }
+            key="${BASH_REMATCH[1]}"
+            name="${BASH_REMATCH[2]}"
+            if [[ "$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')" == "$(printf '%s' "$leaf" | tr '[:upper:]' '[:lower:]')" ]]; then
+                key="$(printf '%s' "$key" | tr 'A-F' 'a-f')"
+                [[ -z "$expected" || "$key" == "$expected" ]] || { echo "Hai mã SHA-256 không khớp" >&2; return 1; }
+                expected="$key"
+            fi
+        done < "$manifest"
+    fi
+    if [[ -z "$expected" ]]; then
+        [[ "$required" == no ]] || { echo "Thiếu mã SHA-256 tham chiếu" >&2; return 1; }
+        echo "Thiếu mã SHA-256 tham chiếu. Chỉ kiểm tra MD5." >&2
+        return 0
+    fi
+    [[ "$expected" =~ ^[a-f0-9]{64}$ ]] || { echo "SHA-256 sai định dạng" >&2; return 1; }
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual="$(sha256sum < "$file" | awk '{print $1}')"
+    else
+        actual="$(shasum -a 256 < "$file" | awk '{print $1}')"
+    fi
+    [[ "$actual" == "$expected" ]] || { echo "SHA-256 không khớp cho $leaf" >&2; return 1; }
+    echo "SHA-256 OK: $actual"
+}
+
+if [[ -n "$VERIFY_ONLY" ]]; then
+    verify_sha256 "$VERIFY_ONLY" yes
+    exit 0
+fi
 
 command -v curl >/dev/null 2>&1 || { echo "Cần cài 'curl'." >&2; exit 1; }
 
@@ -140,7 +182,8 @@ PYEOF
 }
 
 echo "Đang lấy danh sách $PLAT_LABEL từ Archive.org..." >&2
-mapfile -t LINES < <(fetch_catalog)
+LINES=()
+while IFS= read -r row; do LINES+=("$row"); done < <(fetch_catalog)
 [[ ${#LINES[@]} -gt 0 ]] || { echo "Không tìm thấy phiên bản nào cho $PLAT_LABEL." >&2; exit 1; }
 
 # Mảng song song
@@ -197,6 +240,7 @@ echo
 curl -L --fail --progress-bar --continue-at - --output "$OUT" "$URL"
 
 echo
+verify_sha256 "$OUT" no
 echo "Đang kiểm tra MD5..."
 if command -v md5sum >/dev/null 2>&1; then
     ACTUAL="$(md5sum "$OUT" | awk '{print $1}')"
