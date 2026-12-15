@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Tải VMware Workstation Pro / VMware Fusion từ mirror Archive.org (vĩnh viễn, không cần tài khoản)
     và kiểm tra SHA-256 khi có mã tham chiếu và kiểm tra MD5.
@@ -42,7 +42,7 @@ param(
     [string]$Version,
     [ValidateSet('Windows', 'Linux', 'macOS', 'Fusion')]
     [string]$Platform = 'Windows',
-    [string]$OutDir = (Join-Path $env:USERPROFILE 'Downloads'),
+    [string]$OutDir = (Join-Path $HOME 'Downloads'),
     [switch]$List,
     [string]$VerifyOnly,
     [ValidatePattern('^[0-9a-fA-F]{64}$')] [string]$Sha256
