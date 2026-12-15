@@ -1175,3 +1175,15 @@ md5 ./VMware-Fusion-26H1u1-25689522_universal.dmg
 Giữ `scripts/SHA256SUMS` cạnh hai công cụ tải xuống. Nếu tên tệp có trong danh sách, công cụ dừng với mã lỗi khi SHA-256 không khớp. Với bản chưa có mã băm, công cụ cảnh báo và chỉ kiểm tra MD5 từ Archive.org. Có thể cung cấp SHA-256 từ nguồn tin cậy bằng `-Sha256` hoặc `--sha256`. Mã nhập tay phải khớp với danh sách nếu tệp đã có trong đó.
 
 Để kiểm tra một tệp có sẵn mà không tải lại, chạy `./scripts/Get-VMwareWorkstation.ps1 -VerifyOnly ./ten-tep.exe` hoặc `bash scripts/get-vmware-workstation.sh --verify-only ./ten-tep.bundle`. Chế độ này yêu cầu mã SHA-256.
+
+### Mã đối chiếu bổ sung cho Windows 17.x
+
+Năm mã dưới đây lấy từ tập lệnh cài đặt Workstation Pro do cộng đồng Chocolatey lưu trữ. Mỗi liên kết dẫn tới đúng phiên bản để kiểm tra tên tệp và giá trị SHA-256. Không dùng mã của Workstation Player.
+
+| Tệp | SHA-256 | Tham chiếu |
+| --- | --- | --- |
+| `VMware-workstation-full-17.5.1-23298084.exe` | `0ed4da2275cb379628717726226a5f60f0c563ad043ae555dedffc503f9795a0` | [Chocolatey 17.5.1](https://community.chocolatey.org/packages/vmwareworkstation/17.5.1.23298084) |
+| `VMware-workstation-full-17.5.0-22583795.exe` | `f5b29860e563b979052f89ab73af5b3b47f1048f3e13a9412e3b7e453b4d0e8b` | [Chocolatey 17.5.0](https://community.chocolatey.org/packages/vmwareworkstation/17.5.0.22583795) |
+| `VMware-workstation-full-17.0.2-21581411.exe` | `ab925cf5b7424b8f28bf65a5c388ce6f680dfeb157612ee6d6c3dd0a63100a40` | [Chocolatey 17.0.2](https://community.chocolatey.org/packages/vmwareworkstation/17.0.2.21581411) |
+| `VMware-workstation-full-17.0.1-21139696.exe` | `6b1de8005ae088209016b7f24a21d831ba6255d302b7adbe642d4fe0dbb4939e` | [Chocolatey 17.0.1](https://community.chocolatey.org/packages/vmwareworkstation/17.0.1.21139696) |
+| `VMware-workstation-full-17.0.0-20800274.exe` | `977e44df8ad7ea6f80ca14a1f817a65a38bb1660d1b776d4ad80577d9d52c2c7` | [Chocolatey 17.0.0](https://community.chocolatey.org/packages/vmwareworkstation/17.0.0.20800274) |

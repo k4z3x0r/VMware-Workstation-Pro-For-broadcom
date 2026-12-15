@@ -15,7 +15,13 @@ permissions:
 jobs:
   verify-scripts:
     name: Syntax Check (Bash & PowerShell)
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
       - name: Validate Bash script syntax
@@ -33,4 +39,8 @@ jobs:
       - name: Verify README integrity
         run: test -s README.md && grep -q "SHA-256" README.md
       - name: Kiểm tra tệp đúng và tệp hỏng trên cả hai công cụ
-        run: python3 tests/check_downloads.py
+        run: python tests/check_downloads.py
+
+      - name: Đối chiếu đường dẫn với danh mục Archive.org
+        if: runner.os == 'Linux' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python tests/check_archive.py

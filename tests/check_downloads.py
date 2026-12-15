@@ -1,5 +1,6 @@
 import hashlib
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,10 +9,10 @@ import tempfile
 base = Path(__file__).resolve().parents[1]
 pins = (base / "scripts/SHA256SUMS").read_text().splitlines()
 readme = (base / "README.md").read_text(encoding="utf8")
-assert len(pins) >= 20 and len(set(pins)) == len(pins)
+assert len(pins) >= 25 and len({pin.split("  ")[1].casefold() for pin in pins}) == len(pins)
 for pin in pins:
     digest, filename = pin.split("  ")
-    assert len(digest) == 64 and digest in readme and filename in readme
+    assert re.fullmatch("[0-9a-f]{64}", digest) and digest in readme and filename in readme
 
 bash = r"C:/Program Files/Git/bin/bash.exe" if os.name == "nt" else "bash"
 with tempfile.TemporaryDirectory() as tmp:
