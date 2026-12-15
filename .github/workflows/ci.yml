@@ -1,11 +1,16 @@
 name: Scripts & Archive Verification
 
 on:
+  schedule:
+    - cron: "37 21 * * 0"
   push:
     branches: ["main", "master"]
   pull_request:
     branches: ["main", "master"]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   verify-scripts:
