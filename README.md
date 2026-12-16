@@ -1,36 +1,20 @@
-<div align="center">
-  <img src="https://cdn.simpleicons.org/vmware/0095D3" width="120" alt="VMware Logo"/>
-  <br/><br/>
+![VMware](.github/brand/banner.png)
 
-# 📦 VMWARE WORKSTATION PRO & FUSION 📦
+# VMware Workstation Pro và Fusion Pro
 
-### TỔNG HỢP LINK TẢI CHÍNH THỨC — MIRROR ARCHIVE.ORG VĨNH VIỄN
+[Tra cứu mã SHA-256](https://k4z3x0r.github.io/#vmware) · [Lộ trình](ROADMAP.md) · [Tài liệu](https://k4z3x0r.github.io/#docs)
 
-  <p><b>Kho lưu trữ liên kết tải bộ cài VMware Workstation Pro & VMware Fusion Pro: link tải vĩnh viễn, thông tin phiên bản, build number, mã kiểm tra hash (SHA-256 / MD5) và ghi chú phát hành.</b></p>
+Tra cứu phiên bản, số bản dựng và mã kiểm tra cho Workstation Pro trên Windows, Linux và Fusion Pro trên macOS.
 
-  [![Windows](https://img.shields.io/badge/OS-Windows-blue?style=for-the-badge&logo=windows)](https://www.microsoft.com/windows)
-  [![Linux](https://img.shields.io/badge/OS-Linux-orange?style=for-the-badge&logo=linux)](https://www.linux.org)
-  [![macOS](https://img.shields.io/badge/OS-macOS-lightgrey?style=for-the-badge&logo=apple)](https://www.apple.com/macos)
-  [![VMware](https://img.shields.io/badge/VMware-Desktop_Hypervisors-green?style=for-the-badge&logo=vmware)](https://www.vmware.com)
-  [![Archive.org](https://img.shields.io/badge/Mirror-Archive.org_(Vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/details/vmwareworkstationarchive)
-</div>
+**Nguồn chính thức** · Ưu tiên [cổng hỗ trợ Broadcom](https://support.broadcom.com/). Các liên kết Archive.org bên dưới là bản lưu của cộng đồng. Tệp và đường dẫn có thể thay đổi.
 
-<br/>
+## Trước khi cài đặt
 
-> [!NOTE]
-> **Mục đích của Repository:** Tổng hợp liên kết tải bộ cài VMware Workstation Pro (Windows/Linux) và VMware Fusion Pro (macOS) kèm đầy đủ Build Number, File Size và Checksum (SHA-256 / MD5) giúp bạn tra cứu nhanh, tải tốc độ cao và xác minh tính toàn vẹn của file.
->
-> **🆓 Hoàn toàn MIỄN PHÍ:** VMware Workstation Pro và VMware Fusion Pro hiện được Broadcom phát hành **miễn phí 100%** cho mọi mục đích (cá nhân, học tập, nghiên cứu và thương mại), **không cần license key**.
+1. Chọn đúng hệ điều hành, tên tệp và số bản dựng trong [danh mục](#danh-muc).
+2. So sánh mã SHA-256 của tệp với [danh sách mã đối chiếu](scripts/SHA256SUMS). Xem [cách kiểm tra](#kiem-tra-tep) nếu bạn đã tải tệp về máy.
+3. Nếu mã khác nhau, dừng cài đặt. Nếu chưa có mã trong danh sách, hãy đối chiếu với nhà phát hành. Mã khớp với bản lưu chỉ cho biết hai tệp giống nhau.
 
-> [!IMPORTANT]
-> **Vì sao sử dụng Mirror Archive.org vĩnh viễn?**
-> * **Không bao giờ hết hạn:** Link tải trực tiếp từ máy chủ Broadcom sử dụng token bảo mật tạm thời `verify=...` chỉ có hiệu lực vài ngày rồi trả về mã lỗi HTTP 403 Forbidden.
-> * **Không bị khóa (No False-Positive Blocks):** Các dịch vụ lưu trữ đám mây như Google Drive thường xuyên quét tự động và gắn cờ nhầm các bộ cài đặt `.exe` / `.bundle` thương mại, dẫn đến lỗi khóa truy cập vi phạm Điều khoản dịch vụ (ToS).
-> Các mã SHA-256 có trong bảng được lưu tại [SHA256SUMS](scripts/SHA256SUMS). MD5 từ máy chủ chỉ giúp đối chiếu tệp tải xuống. Khi thiếu mã SHA-256, hãy đối chiếu với nguồn phát hành trước khi cài đặt.
-
----
-
-## ⚡ Tải nhanh (Phiên bản mới nhất)
+## Tải nhanh từ kho cộng đồng
 
 | Nền tảng | Ứng dụng | Phiên bản / Build | File | Tải về trực tiếp (Archive.org) |
 | -------- | -------- | ----------------- | ---- | :----------------------------: |
@@ -38,13 +22,15 @@
 | 🐧 **Linux** | VMware Workstation Pro | **26H1u1** (`25688693`) | `VMware-Workstation-Full-26H1u1-25688693.x86_64.bundle` | [![Tải về](https://img.shields.io/badge/⬇️_Tải_bản_Linux-654FF0?style=flat-square&logo=internetarchive&logoColor=white)](https://archive.org/download/vmware-workstation-pro_26h1/VMware-Workstation-Full-26H1u1-25688693.x86_64.bundle) |
 | 🍎 **macOS** | VMware Fusion Pro | **26H1u1** (`25689522`) | `VMware-Fusion-26H1u1-25689522_universal.dmg` | [![Tải về](https://img.shields.io/badge/⬇️_Tải_bản_macOS-654FF0?style=flat-square&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1u1-25689522_universal.dmg) |
 
-> 💡 Hoặc sử dụng **[script tải tự động](#-script-tải-tự-động-auto-download)** để tự động kiểm tra checksum và tải về máy.
+> 💡 Hoặc sử dụng **[script tải tự động](#cong-cu-tai)** để tự động kiểm tra checksum và tải về máy.
 
 ---
 
-## 📚 Danh mục (Table of Contents)
+<a id="danh-muc"></a>
 
-<details open>
+## Danh mục theo hệ điều hành
+
+<details>
 <summary><b>🪟 Windows Applications (VMware Workstation Pro)</b></summary>
 <br>
 
@@ -60,7 +46,7 @@
 * [VMware Workstation Pro 17.5.2 for Windows](#vmware-workstation-pro-1752-for-windows)
 </details>
 
-<details open>
+<details>
 <summary><b>🐧 Linux Applications (VMware Workstation Pro)</b></summary>
 <br>
 
@@ -76,7 +62,7 @@
 * [VMware Workstation Pro 17.5.2 for Linux](#vmware-workstation-pro-1752-for-linux)
 </details>
 
-<details open>
+<details>
 <summary><b>🍎 macOS Applications (VMware Fusion Pro)</b></summary>
 <br>
 
@@ -89,12 +75,12 @@
 
 <br>
 
-* [🗂️ Kho phiên bản cũ (Older Versions)](#️-kho-phiên-bản-cũ-older-versions)
-* [🤖 Script tải tự động (Auto Download)](#-script-tải-tự-động-auto-download)
-* [🏢 Tải chính thức từ Broadcom (Official)](#-tải-chính-thức-từ-broadcom-official)
-* [🔐 Hướng dẫn kiểm tra Checksum (Checksum Guide)](#-hướng-dẫn-kiểm-tra-checksum-checksum-guide)
-* [📝 Ghi chú sử dụng (Usage Notes)](#-ghi-chú-sử-dụng-usage-notes)
-* [✅ Bảng tổng hợp các phiên bản](#-bảng-tổng-hợp-các-phiên-bản)
+* [🗂️ Kho phiên bản cũ (Older Versions)](#kho-phien-ban-cu)
+* [🤖 Script tải tự động (Auto Download)](#cong-cu-tai)
+* [🏢 Tải chính thức từ Broadcom (Official)](#broadcom)
+* [🔐 Hướng dẫn kiểm tra Checksum (Checksum Guide)](#kiem-tra-ma)
+* [📝 Ghi chú sử dụng (Usage Notes)](#ghi-chu)
+* [✅ Bảng tổng hợp các phiên bản](#bang-tong-hop)
 
 ---
 
@@ -114,7 +100,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/26H1/VMware-Workstation-Full-26H1u1-25688693.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/26H1/VMware-Workstation-Full-26H1u1-25688693.exe)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-26H1u1-25688693.exe](https://archive.org/download/vmwareworkstationarchive/26H1/VMware-Workstation-Full-26H1u1-25688693.exe)
 
@@ -136,7 +122,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/26H1/VMware-Workstation-Full-26H1-25388281.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/26H1/VMware-Workstation-Full-26H1-25388281.exe)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-26H1-25388281.exe](https://archive.org/download/vmwareworkstationarchive/26H1/VMware-Workstation-Full-26H1-25388281.exe)
 
@@ -158,7 +144,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/25H2/VMware-Workstation-Full-25H2u1-25219725.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/25H2/VMware-Workstation-Full-25H2u1-25219725.exe)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-25H2u1-25219725.exe](https://archive.org/download/vmwareworkstationarchive/25H2/VMware-Workstation-Full-25H2u1-25219725.exe)
 
@@ -179,7 +165,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/25H2/VMware-Workstation-Full-25H2-24995812.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/25H2/VMware-Workstation-Full-25H2-24995812.exe)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-25H2-24995812.exe](https://archive.org/download/vmwareworkstationarchive/25H2/VMware-Workstation-Full-25H2-24995812.exe)
 
@@ -201,7 +187,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.4-24832109.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.4-24832109.exe)
 
 👉 **Link trực tiếp:** [VMware-workstation-full-17.6.4-24832109.exe](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.4-24832109.exe)
 
@@ -223,7 +209,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.3-24583834.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.3-24583834.exe)
 
 👉 **Link trực tiếp:** [VMware-workstation-full-17.6.3-24583834.exe](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.3-24583834.exe)
 
@@ -245,7 +231,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.2-24409262.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.2-24409262.exe)
 
 👉 **Link trực tiếp:** [VMware-workstation-full-17.6.2-24409262.exe](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.2-24409262.exe)
 
@@ -267,7 +253,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.1-24319023.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.1-24319023.exe)
 
 👉 **Link trực tiếp:** [VMware-workstation-full-17.6.1-24319023.exe](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.1-24319023.exe)
 
@@ -289,7 +275,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.0-24238078.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.0-24238078.exe)
 
 👉 **Link trực tiếp:** [VMware-workstation-full-17.6.0-24238078.exe](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.6.0-24238078.exe)
 
@@ -311,7 +297,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.5.2-23775571.exe)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.5.2-23775571.exe)
 
 👉 **Link trực tiếp:** [VMware-workstation-full-17.5.2-23775571.exe](https://archive.org/download/vmwareworkstationarchive/17.x/VMware-workstation-full-17.5.2-23775571.exe)
 
@@ -335,7 +321,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmware-workstation-pro_26h1/VMware-Workstation-Full-26H1u1-25688693.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmware-workstation-pro_26h1/VMware-Workstation-Full-26H1u1-25688693.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-26H1u1-25688693.x86_64.bundle](https://archive.org/download/vmware-workstation-pro_26h1/VMware-Workstation-Full-26H1u1-25688693.x86_64.bundle)
 
@@ -357,7 +343,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/26H1/VMware-Workstation-Full-26H1-25388281.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/26H1/VMware-Workstation-Full-26H1-25388281.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-26H1-25388281.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/26H1/VMware-Workstation-Full-26H1-25388281.x86_64.bundle)
 
@@ -379,7 +365,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/25H2/VMware-Workstation-Full-25H2u1-25219725.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/25H2/VMware-Workstation-Full-25H2u1-25219725.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-25H2u1-25219725.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/25H2/VMware-Workstation-Full-25H2u1-25219725.x86_64.bundle)
 
@@ -400,7 +386,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/25H2/VMware-Workstation-Full-25H2-24995812.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/25H2/VMware-Workstation-Full-25H2-24995812.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-25H2-24995812.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/25H2/VMware-Workstation-Full-25H2-24995812.x86_64.bundle)
 
@@ -422,7 +408,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.4-24832109.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.4-24832109.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-17.6.4-24832109.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.4-24832109.x86_64.bundle)
 
@@ -444,7 +430,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.3-24583834.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.3-24583834.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-17.6.3-24583834.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.3-24583834.x86_64.bundle)
 
@@ -466,7 +452,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.2-24409262.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.2-24409262.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-17.6.2-24409262.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.2-24409262.x86_64.bundle)
 
@@ -488,7 +474,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.1-24319023.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.1-24319023.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-17.6.1-24319023.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.1-24319023.x86_64.bundle)
 
@@ -510,7 +496,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.0-24238078.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.0-24238078.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-17.6.0-24238078.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.6.0-24238078.x86_64.bundle)
 
@@ -532,7 +518,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.5.2-23775571.x86_64.bundle)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.5.2-23775571.x86_64.bundle)
 
 👉 **Link trực tiếp:** [VMware-Workstation-Full-17.5.2-23775571.x86_64.bundle](https://archive.org/download/vmwareworkstationarchive/Linux/17.x/VMware-Workstation-Full-17.5.2-23775571.x86_64.bundle)
 
@@ -555,7 +541,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1u1-25689522_universal.dmg)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1u1-25689522_universal.dmg)
 
 👉 **Link trực tiếp:** [VMware-Fusion-26H1u1-25689522_universal.dmg](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1u1-25689522_universal.dmg)
 
@@ -575,7 +561,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1-25388279_universal.dmg)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1-25388279_universal.dmg)
 
 👉 **Link trực tiếp:** [VMware-Fusion-26H1-25388279_universal.dmg](https://archive.org/download/vmwareworkstationarchive/Fusion/26H1/VMware-Fusion-26H1-25388279_universal.dmg)
 
@@ -595,7 +581,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/25H2/VMware-Fusion-25H2u1-25219963_universal.dmg)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/25H2/VMware-Fusion-25H2u1-25219963_universal.dmg)
 
 👉 **Link trực tiếp:** [VMware-Fusion-25H2u1-25219963_universal.dmg](https://archive.org/download/vmwareworkstationarchive/Fusion/25H2/VMware-Fusion-25H2u1-25219963_universal.dmg)
 
@@ -615,7 +601,7 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/25H2/VMware-Fusion-25H2-24995814_universal.dmg)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/25H2/VMware-Fusion-25H2-24995814_universal.dmg)
 
 👉 **Link trực tiếp:** [VMware-Fusion-25H2-24995814_universal.dmg](https://archive.org/download/vmwareworkstationarchive/Fusion/25H2/VMware-Fusion-25H2-24995814_universal.dmg)
 
@@ -635,13 +621,15 @@
 
 ### ⬇️ Download
 
-[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org_(vĩnh_viễn)-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/13.x/VMware-Fusion-13.6.4-24832108_universal.dmg)
+[![Archive.org](https://img.shields.io/badge/⭐_Download-Archive.org-654FF0?style=for-the-badge&logo=internetarchive&logoColor=white)](https://archive.org/download/vmwareworkstationarchive/Fusion/13.x/VMware-Fusion-13.6.4-24832108_universal.dmg)
 
 👉 **Link trực tiếp:** [VMware-Fusion-13.6.4-24832108_universal.dmg](https://archive.org/download/vmwareworkstationarchive/Fusion/13.x/VMware-Fusion-13.6.4-24832108_universal.dmg)
 
 ---
 
-# 🗂️ Kho phiên bản cũ (Older Versions)
+<a id="kho-phien-ban-cu"></a>
+
+## 🗂️ Kho phiên bản cũ (Older Versions)
 
 > [!TIP]
 > Mirror Archive.org lưu trữ **toàn bộ lịch sử VMware Workstation (từ 2.x đến nay: 136 bản)** và **VMware Fusion (từ 8.x đến nay: 55 bản)**. Bấm vào từng thế hệ bên dưới để xem bảng thông số chi tiết và tải trực tiếp 1-click từng file mà không cần qua thư mục trung gian.
@@ -1015,7 +1003,9 @@
 
 ---
 
-# 🤖 Script tải tự động (Auto Download)
+<a id="cong-cu-tai"></a>
+
+## 🤖 Script tải tự động (Auto Download)
 
 > [!TIP]
 > Thay vì sao chép link thủ công, các script trong thư mục [`scripts/`](scripts) hỗ trợ **liệt kê phiên bản (mới nhất xếp lên đầu), tự động tải (có thanh tiến trình và resume) và kiểm tra checksum MD5**.
@@ -1049,7 +1039,9 @@ chmod +x get-vmware-workstation.sh
 
 ---
 
-# 🏢 Tải chính thức từ Broadcom (Official)
+<a id="broadcom"></a>
+
+## 🏢 Tải chính thức từ Broadcom (Official)
 
 > [!NOTE]
 > Nguồn gốc từ nhà phát hành Broadcom. Cần **tài khoản Broadcom miễn phí** (email cá nhân bất kỳ), **không cần license key**.
@@ -1066,12 +1058,14 @@ chmod +x get-vmware-workstation.sh
 
 ---
 
-# 🔐 Hướng dẫn kiểm tra Checksum (Checksum Guide)
+<a id="kiem-tra-ma"></a>
+
+## 🔐 Hướng dẫn kiểm tra Checksum (Checksum Guide)
 
 > [!IMPORTANT]
 > Sau khi tải xong, hãy kiểm tra mã hash (SHA-256 hoặc MD5) để đảm bảo file tải về hoàn chỉnh, không bị lỗi mạng hoặc bị can thiệp.
 
-<details open>
+<details>
 <summary><b>🪟 Kiểm tra trên Windows (PowerShell)</b></summary>
 <br>
 
@@ -1121,17 +1115,21 @@ md5 ./VMware-Fusion-26H1u1-25689522_universal.dmg
 
 ---
 
-# 📝 Ghi chú sử dụng (Usage Notes)
+<a id="ghi-chu"></a>
+
+## 📝 Ghi chú sử dụng (Usage Notes)
 
 > [!WARNING]
 > Các mã SHA-256 có trong bảng được lưu tại [SHA256SUMS](scripts/SHA256SUMS). MD5 từ máy chủ chỉ giúp đối chiếu tệp tải xuống. Khi thiếu mã SHA-256, hãy đối chiếu với nguồn phát hành trước khi cài đặt.
 > * **Không crack / keygen:** Repository **TUYỆT ĐỐI KHÔNG** chứa phần mềm bẻ khóa, patch, crack hay keygen. VMware Workstation Pro và Fusion Pro đã được Broadcom cung cấp miễn phí hoàn toàn.
-> * **Loại bỏ Google Drive & Direct Token:** Các liên kết Google Drive đã bị loại bỏ hoàn toàn do các hạn chế vi phạm chính sách tự động từ Google. Toàn bộ tài nguyên được chuyển hóa sang mirror vĩnh viễn [Archive.org](https://archive.org/details/vmwareworkstationarchive).
+> * **Nguồn lưu trữ** · [Danh mục tại Archive.org](https://archive.org/details/vmwareworkstationarchive).
 > * **Tính toàn vẹn:** Luôn so sánh chuỗi hash sau khi tải với thông tin tại các bảng tra cứu bên trên để an tâm cài đặt.
 
 ---
 
-# ✅ Bảng tổng hợp các phiên bản
+<a id="bang-tong-hop"></a>
+
+## ✅ Bảng tổng hợp các phiên bản
 
 | STT | Ứng dụng | Nền tảng | Phiên bản / Build | Dung lượng | Tải về (Archive.org) |
 | --: | -------- | -------- | ----------------- | ---------: | :------------------: |
@@ -1169,6 +1167,8 @@ md5 ./VMware-Fusion-26H1u1-25689522_universal.dmg
   <i>Clean • Organized • Verified • 100% Direct Archive.org Mirror</i><br>
   <sub>Checksum đối chiếu khớp 100% với bản gốc Broadcom · Hỗ trợ Windows, Linux & macOS.</sub>
 </div>
+
+<a id="kiem-tra-tep"></a>
 
 ## Đối chiếu SHA-256 khi tải
 

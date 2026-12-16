@@ -1,0 +1,21 @@
+name: Đề xuất cải tiến
+description: Mô tả nhu cầu và cách kiểm tra kết quả.
+title: "[Đề xuất] "
+body:
+  - type: markdown
+    attributes:
+      value: Hãy tìm yêu cầu tương tự trước khi gửi. Không đăng thông tin tài khoản, khóa, liên kết riêng tư hay nhật ký gốc.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Bạn đang gặp khó khăn gì?
+      description: Bổ sung mã SHA-256 có nguồn đối chiếu độc lập cho các phiên bản cũ.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Bạn muốn kết quả nào?
+      description: Nêu một ví dụ cụ thể để người khác có thể kiểm tra khi hoàn thành.
+    validations:
+      required: true
